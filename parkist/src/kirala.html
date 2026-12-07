@@ -1,0 +1,62 @@
+<section class="band soft"><div class="wrap">
+    <h1>Park yerini saatlik, günlük ya da aylık kirala.</h1>
+    <p class="mut lead" style="margin:14px 0 0">Müsait saatleri sen belirlersin, gelecek sürücünün adını ve plakasını önceden görürsün. Ödemeni her hafta hesabına aktarırız.</p>
+    <div class="aud">
+      <div><h3>Bireysel</h3><p class="mut small" style="margin:6px 0 0">Ev garajı, apartman önü ya da sana ait site park yeri.</p></div>
+      <div><h3>Site yöneticileri</h3><p class="mut small" style="margin:6px 0 0">Gündüz boş kalan misafir otoparkını kat malikleri adına kirala.</p></div>
+      <div><h3>Otopark işletmeleri</h3><p class="mut small" style="margin:6px 0 0">Önceden ödenmiş rezervasyon al.</p></div>
+      <div><h3>İş yerleri</h3><p class="mut small" style="margin:6px 0 0">Mesai dışında ve hafta sonu otoparkını kirala.</p></div>
+    </div>
+    <div class="hostgrid">
+      <form class="f" id="hostf" novalidate>
+        <h3>İlanını oluştur</h3>
+        <div><label for="h-title">İlan başlığı</label><input id="h-title" placeholder="Ör. Moda'da kapalı site park yeri" maxlength="60"></div>
+        <div class="g2">
+          <div><label for="h-sem">Semt</label><select id="h-sem"></select></div>
+          <div><label for="h-type">Türü</label><select id="h-type"><option value="site">Site park yeri</option><option value="bireysel">Ev garajı / müstakil</option><option value="otopark">Otopark / iş yeri otoparkı</option></select></div>
+        </div>
+        <div><label for="h-addr">Açık adres</label><input id="h-addr" placeholder="Mahalle, sokak, bina no" maxlength="140" autocomplete="street-address"><p class="small mut" style="margin:4px 0 0">Adres yalnızca rezervasyon yapan sürücüye bilette gösterilir.</p></div>
+        <div><label>Konumu haritada işaretle</label><div class="pickmap" id="pickmap" role="application" aria-label="Konum seçme haritası"></div><p class="small mut" style="margin:4px 0 0" id="pickinfo">Haritaya dokunarak park yerinin girişini işaretle.</p></div>
+        <div class="checks"><label><input type="checkbox" id="h-k" checked> Kapalı alan</label><label><input type="checkbox" id="h-ev"> EV şarjı</label><label><input type="checkbox" id="h-g"> 7/24 güvenlik</label><label><input type="checkbox" id="h-e"> Engelli erişimi</label></div>
+        <div class="g2">
+          <div><label for="h-h">Saatlik (₺)</label><input id="h-h" type="number" min="10" step="5" inputmode="numeric"></div>
+          <div><label for="h-d">Günlük (₺)</label><input id="h-d" type="number" min="50" step="10" inputmode="numeric"></div>
+          <div><label for="h-m">Aylık (₺)</label><input id="h-m" type="number" min="0" step="100" inputmode="numeric"></div>
+        </div>
+        <button type="button" class="btn g" id="suggest" style="justify-self:start">Semtime göre fiyat öner</button>
+        <fieldset class="fs"><legend>Müsaitlik</legend>
+          <div class="checks" id="h-week"><label><input type="checkbox" class="h-wd" value="0" checked> Pzt</label><label><input type="checkbox" class="h-wd" value="1" checked> Sal</label><label><input type="checkbox" class="h-wd" value="2" checked> Çar</label><label><input type="checkbox" class="h-wd" value="3" checked> Per</label><label><input type="checkbox" class="h-wd" value="4" checked> Cum</label><label><input type="checkbox" class="h-wd" value="5" checked> Cmt</label><label><input type="checkbox" class="h-wd" value="6" checked> Paz</label></div>
+          <div class="g2"><div><label for="h-of">Açılış</label><input type="time" id="h-of" value="00:00"></div><div><label for="h-ot">Kapanış</label><input type="time" id="h-ot" value="23:59"></div></div>
+          <p class="small mut" style="margin:0">24 saat açıksa 00:00 – 23:59 bırak. Belirli tarihleri ilan yayınlandıktan sonra Sahip panelinden kapatabilirsin.</p>
+          <input id="h-hrs" type="hidden" value="24"><input id="h-days" type="hidden" value="7">
+        </fieldset>
+        <fieldset class="fs"><legend>Rezervasyon onayı</legend>
+          <label class="radio"><input type="radio" name="h-ib" value="1" checked> <span><b>Anında onay.</b> Sürücü öder, rezervasyon hemen kesinleşir.</span></label>
+          <label class="radio"><input type="radio" name="h-ib" value="0"> <span><b>Ben onaylayayım.</b> Her talebi 24 saat içinde onaylar ya da reddedersin. Ödeme onaydan sonra alınır.</span></label>
+        </fieldset>
+        <div><label>Fotoğraflar (en fazla 6)</label><p class="small mut" style="margin:0 0 8px">Giriş kapısının ve park yerinin fotoğrafını ekle.</p>
+          <div class="ph-grid" id="h-photos"></div>
+          <input type="file" id="h-ph" accept="image/jpeg,image/png,image/webp" multiple hidden>
+          <button type="button" class="btn g" id="h-phbtn" style="margin-top:8px">Fotoğraf ekle</button></div>
+        <div><label for="h-occ">Tahmini doluluk: <span id="occv">40</span>%</label><input id="h-occ" type="range" min="10" max="90" step="5" value="40"></div>
+        <div><label for="h-ins">Giriş talimatı</label><input id="h-ins" placeholder="Ör. B blok, -1. kat, 14 numara. Güvenliğe adını söyle." maxlength="140"></div>
+        <div><label for="h-cap">Kapasite (araç)</label><input id="h-cap" type="number" min="1" max="500" value="1"></div>
+        <div><label for="h-tel">Telefon</label><input id="h-tel" type="tel" placeholder="05xx xxx xx xx" autocomplete="tel"></div>
+        <label class="agree"><input type="checkbox" id="h-ok"> <span>Bu park yerini kiralama hakkım var (malikim; kiracıysam ev sahibimin, site ortak alanıysa yönetimin onayı var). <a href="kullanim-kosullari.html">Kullanım koşullarını</a> okudum.</span></label>
+        <p class="err" id="h-err" role="alert"></p>
+        <button class="btn b">İlanı yayınla</button>
+      </form>
+      <aside class="earn" aria-live="polite">
+        <div>Tahmini aylık kazancın</div>
+        <div class="big" id="earn">0 ₺</div>
+        <div style="opacity:.85;font-size:15px">Saatlik kiralamalardan, %15 komisyon düşülmüş</div>
+        <dl>
+          <dt>Ayda dolu saat</dt><dd id="e-hrs">0</dd>
+          <dt>Brüt gelir</dt><dd id="e-gross">0 ₺</dd>
+          <dt>Parkist komisyonu (%15)</dt><dd id="e-fee">0 ₺</dd>
+          <dt>Aylık abonelikle</dt><dd id="e-month">—</dd>
+        </dl>
+        <p class="small" style="opacity:.8;margin:18px 0 0">Tahmindir; kazanç talebe ve konuma göre değişir. Kira geliri vergiye tabi olabilir.</p>
+      </aside>
+    </div>
+  </div></section>

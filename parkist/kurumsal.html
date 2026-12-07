@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parkist Kurumsal</title>
+<meta name="description" content="Çalışan ve misafir parkını tek panelden yönet.">
+<meta name="theme-color" content="#1f56d6">
+<meta property="og:title" content="Parkist Kurumsal"><meta property="og:description" content="Çalışan ve misafir parkını tek panelden yönet."><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f56d6'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Arial' font-weight='900' font-size='40' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=2">
+</head>
+<body data-page="kurumsal">
+<header><div class="nav">
+  <a class="logo" href="index.html"><i>P</i>Parkist</a>
+  <button class="btn sm" id="menu" type="button" aria-expanded="false" aria-controls="mainnav">Menü</button>
+  <nav id="mainnav" aria-label="Ana menü"><a href="nasil-calisir.html">Nasıl çalışır</a><a href="garanti.html">Park garantisi</a><a href="kurumsal.html" aria-current="page">Kurumsal</a><a href="sss.html">SSS</a><a href="kirala.html">Park yerimi kirala</a><a href="panel.html">Sahip paneli</a><a href="rezervasyonlar.html">Rezervasyonlarım</a><button class="btn sm" id="who" type="button">Giriş yap</button></nav>
+</div></header>
+<main>
+<section class="band soft"><div class="wrap" style="max-width:900px">
+    <div class="panel blue">
+      <h1>Parkist Kurumsal</h1>
+      <p style="margin:0;opacity:.92">Çalışan ve misafir parkını tek panelden yönet.</p>
+      <ul style="margin:0;padding-left:20px;opacity:.92"><li>Plaza ve iş merkezi çevresinde toplu aylık abonelik</li><li>Toplantı misafirlerine otomatik park bileti</li><li>Aylık tek e-fatura ve departman bazlı masraf raporu</li></ul>
+      <p style="margin:0">İletişim: <b>kurumsal@parkist.example</b></p>
+    </div>
+  </div></section>
+</main>
+<footer class="band"><div class="wrap">
+  <div class="fcols">
+    <div><a class="logo" href="index.html" style="opacity:1"><i>P</i>Parkist</a><p class="small" style="opacity:.7;max-width:34ch">İstanbul'da park yeri ayırtma ve kiralama sitesi.</p><p class="small" style="opacity:.7">destek@parkist.example<br>0850 000 00 00</p><span class="mode" id="modebadge">Demo modu</span></div>
+    <div><h4>Park yeri ayırt</h4><a href="ara.html?yer=Kadıköy">Kadıköy</a><a href="ara.html?yer=Beşiktaş">Beşiktaş</a><a href="ara.html?yer=İstanbul Havalimanı (IST)">Havalimanı otoparkı</a><a href="ara.html?yer=Şükrü Saracoğlu Stadyumu">Stadyum otoparkı</a><a href="ara.html?yer=Maslak&amp;mod=m">Aylık park</a></div>
+    <div><h4>Parkist</h4><a href="nasil-calisir.html">Nasıl çalışır</a><a href="garanti.html">Park garantisi</a><a href="uygulama.html">Mobil uygulama</a><a href="kurumsal.html">Kurumsal</a><a href="kirala.html">Park yerimi kirala</a><a href="panel.html">Sahip paneli</a><a href="sss.html">SSS</a></div>
+    <div><h4>Yasal</h4><a href="kvkk.html">KVKK aydınlatma metni</a><a href="kullanim-kosullari.html">Kullanım koşulları</a><a href="mesafeli-satis.html">Mesafeli satış sözleşmesi</a><a href="iptal-iade.html">İptal ve iade politikası</a><a href="cerez-politikasi.html">Çerez politikası</a><a href="#" id="cookieprefs">Çerez tercihleri</a></div>
+  </div>
+  <div class="fine"><span>* Park garantisi ve iptal için rezervasyon ekranındaki koşullar geçerlidir.</span><span>© 2026 Parkist Teknoloji Anonim Şirketi. Ödemeler lisanslı ödeme kuruluşu üzerinden alınır.</span></div>
+</div></footer>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="config.js?v=2"></script>
+<script src="vendor/supabase.js"></script>
+<script src="assets/data.js?v=2"></script>
+<script src="assets/app.js?v=2"></script>
+</body>
+</html>
